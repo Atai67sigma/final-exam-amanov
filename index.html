@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz Arena: Cyber Security Basics</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Cyber Security Quiz Arena</h1>
+    <p>8 questions, 20 seconds each.</p>
+  </header>
+  <main>
+    <section id="start" class="card">
+      <form id="startForm">
+        <label for="nickname">Nickname</label>
+        <input id="nickname" maxlength="20" autocomplete="nickname" required>
+        <label for="difficulty">Difficulty (points per correct answer)</label>
+        <select id="difficulty">
+          <option value="easy">Easy: 5 points</option>
+          <option value="medium">Medium: 10 points</option>
+          <option value="hard">Hard: 15 points</option>
+        </select>
+        <button id="startButton" class="primary">Start quiz</button>
+      </form>
+      <p id="startStatus" class="status" role="status"></p>
+    </section>
+
+    <section id="quiz" class="card" hidden>
+      <div class="bar"><span id="counter"></span><span id="score"></span><strong id="timer"></strong></div>
+      <progress id="progress" max="8" aria-label="Quiz progress"></progress>
+      <h2 id="question"></h2>
+      <div id="options"></div>
+      <p id="feedback" class="status" role="status"></p>
+      <button id="next" class="primary" type="button" hidden>Next question</button>
+    </section>
+
+    <section id="result" class="card" hidden>
+      <h2>Your result</h2>
+      <p id="final"></p>
+      <p id="saveStatus" class="status" role="status"></p>
+      <button id="retry" type="button" hidden>Retry saving</button>
+      <button id="again" class="primary" type="button">Play again</button>
+    </section>
+
+    <section class="card">
+      <h2>Top 10 leaderboard</h2>
+      <p id="boardStatus" class="status" role="status"></p>
+      <ol id="board"></ol>
+    </section>
+  </main>
+  <footer>Atai Amanov</footer>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

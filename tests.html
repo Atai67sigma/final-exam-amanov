@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz Arena: logic tests</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card"><h1>logic.js self-tests</h1><ul id="out"></ul></main>
+  <script src="logic.js"></script>
+  <script>
+    const tests = [
+      ["Points follow difficulty", () => Logic.calculatePoints("easy", true) === 5 &&
+        Logic.calculatePoints("medium", true) === 10 && Logic.calculatePoints("hard", true) === 15 &&
+        Logic.calculatePoints("hard", false) === 0],
+      ["Answers are checked", () => Logic.checkAnswer(0, 0) && !Logic.checkAnswer(1, 0) && !Logic.checkAnswer(null, 0) &&
+        Logic.correctIndex("b", ["a", "b", "c", "d"]) === 1 && Logic.correctIndex(2, ["w", "x", "y", "z"]) === 2 &&
+        Logic.correctIndex("?", ["w", "x", "y", "z"]) === -1],
+      ["Final score adds correct answers", () => Logic.calculateFinalScore("medium", [true, false, true]) === 20],
+      ["Timer counts from 20 to 0", () => Logic.secondsLeft(20000, 0) === 20 &&
+        Logic.secondsLeft(20000, 19001) === 1 && Logic.secondsLeft(20000, 25000) === 0],
+      ["Nicknames are validated", () => Logic.validateNickname("  Atai ").value === "Atai" &&
+        !Logic.validateNickname(" a ").valid && !Logic.validateNickname("<script>").valid],
+    ];
+    for (const [name, run] of tests) {
+      let pass = false;
+      try { pass = run() === true; } catch (e) { console.error(e); }
+      const li = document.createElement("li");
+      li.className = pass ? "success" : "error";
+      li.textContent = `${pass ? "PASS" : "FAIL"}: ${name}`;
+      document.getElementById("out").appendChild(li);
+    }
+  </script>
+</body>
+</html>
